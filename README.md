@@ -1,4 +1,4 @@
-# metadgen 0.3: automatic metadynamics with GROMACS + PLUMED
+# metadgen: automatic metadynamics with GROMACS + PLUMED
 
 Free energy along one variable (a curve) or two variables (a 2D map), with GPU support and automatic
 convergence checks.
