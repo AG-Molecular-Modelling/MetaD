@@ -1,0 +1,19 @@
+# One CV: free energy of pulling one surfactant out of a micelle (distance between centres of mass).
+# Put this file next to your system files, or change the paths.
+gro: npt.gro
+top: topol.top
+ndx: umbrella_index.ndx
+group1: MICELLE_REST      # the rest of the micelle
+group2: PULLED            # the surfactant
+mdp: smd.mdp              # Nose-Hoover is replaced by V-rescale automatically when a GPU is used
+workdir: metad_micelle_1d
+cv:
+  type: distance
+time:
+  probe_ns: 0.5
+  first_ns: 50
+  extend_ns: 25
+  max_ns: 200
+run:
+  gmx: gmx_2025
+  gpu: auto

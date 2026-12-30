@@ -1,0 +1,19 @@
+# Everything in one conda environment:   conda env create -f environment.yml
+#
+# This gives GROMACS (2025 or newer, with PLUMED built in) AND PLUMED AND the Python packages,
+# all made with the same compiler, so the library mismatch error (CXXABI) cannot happen.
+# Note: the conda GROMACS may be CPU-only. After installing, check:
+#   gmx --version | grep -i "GPU support"
+# If it says "disabled" and you need a GPU, use your cluster's GPU GROMACS (2025+) instead and
+# delete the "gromacs" line below (then see README, section "Cluster GROMACS + conda PLUMED").
+name: metad
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.9
+  - gromacs>=2025
+  - plumed>=2.9
+  - numpy>=1.21
+  - pyyaml>=5.4
+  - matplotlib>=3.5
+  - pytest>=7

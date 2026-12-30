@@ -1,0 +1,41 @@
+# Molecule crossing a bilayer, with its orientation (flip) as a second CV -> 2D free-energy map.
+# CV 1: z    = height above the bilayer centre (nm)
+# CV 2: cost = cosine of the angle between the molecule axis and the bilayer normal (z axis)
+#              +1 = head up, -1 = head down.  A flip-flop of orientation is cost going +1 -> -1.
+# Change the file names, group names, atom numbers and the z range.
+#
+# Before running:  python3 metadgen.py check -c metad_bilayer_2d.yaml --gmx gmx_2025
+
+gro: bilayer_mol.gro
+top: topol.top
+ndx: index.ndx
+mdp: npt_membrane.mdp       # YOUR mdp, semiisotropic pressure coupling
+
+group1: LIPID_P             # phosphates of all lipids
+group2: MOL                 # the molecule
+
+workdir: metad_bilayer_2d
+
+cv:
+  - {name: z, type: z, min: -3.5, max: 3.5}
+  - name: cost
+    type: plumed
+    lines:
+      # axis of the molecule: from atom 101 (tail end) to atom 110 (head end), numbers as in the .gro
+      - "v: DISTANCE ATOMS=101,110 COMPONENTS"
+      - "cost: CUSTOM ARG=v.x,v.y,v.z VAR=x,y,z FUNC=z/sqrt(x*x+y*y+z*z) PERIODIC=NO"
+    min: -1
+    max: 1
+
+time:
+  probe_ns: 0.5
+  first_ns: 200             # a 2D map needs much more time than a curve
+  extend_ns: 100
+  max_ns: 1000
+
+analysis:
+  zero: far                 # zero = bulk water
+
+run:
+  gmx: gmx_2025
+  gpu: auto

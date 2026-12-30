@@ -1,0 +1,25 @@
+# Two CVs = 2D free-energy map: distance from the micelle AND size (radius of gyration) of the surfactant.
+# Check the range of rg with a probe first (python metadgen.py probe): the tool prints what it saw if max is missing.
+gro: npt.gro
+top: topol.top
+ndx: umbrella_index.ndx
+group1: MICELLE_REST
+group2: PULLED
+mdp: smd.mdp
+workdir: metad_micelle_2d
+cv:
+  - name: d
+    type: distance
+  - name: rg
+    type: gyration
+    group: PULLED         # one molecule, atoms in bonded order (whole: true makes it whole across the box edge)
+    min: 0.2
+    max: 1.2
+time:
+  probe_ns: 0.5
+  first_ns: 100           # 2D needs much more time than 1D
+  extend_ns: 50
+  max_ns: 500
+run:
+  gmx: gmx_2025
+  gpu: auto

@@ -1,0 +1,6 @@
+# Python packages for metadgen (install with:  pip install -r requirements.txt)
+# GROMACS and PLUMED are NOT pip packages. See environment.yml or README.md.
+numpy>=1.21
+pyyaml>=5.4
+matplotlib>=3.5        # only for the plots; the tool also runs without it
+pytest>=7              # only for running the tests
